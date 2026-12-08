@@ -1,0 +1,26 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: build-definitions-pull-request
+  annotations:
+    pipelinesascode.tekton.dev/on-event: "[pull_request]"
+    pipelinesascode.tekton.dev/on-target-branch: "[main]"
+    pipelinesascode.tekton.dev/max-keep-runs: "5"
+spec:
+  pipelineSpec:
+    tasks:
+      - name: tiny
+        taskSpec:
+          steps:
+            - name: echo
+              image: docker.io/library/busybox:1.36.1
+              computeResources:
+                requests:
+                  cpu: 10m
+                  memory: 16Mi
+                limits:
+                  memory: 32Mi
+              script: |
+                #!/bin/sh
+                echo "pac-dup repro run for {{ revision }}"
+                sleep 20
