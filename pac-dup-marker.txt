@@ -2,3 +2,4 @@ setup 2026-12-08T12:54:22Z
 S0 sender-only 2026-12-08T12:57:22Z
 S1 exact-3927 2026-12-08T12:59:04Z
 S1b exact-3927 concurrent 2026-12-08T13:02:44Z
+S2 plain-test 2026-12-08T13:07:31Z
